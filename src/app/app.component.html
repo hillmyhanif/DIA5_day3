@@ -1,0 +1,16 @@
+<div>
+  <h1>User App</h1>
+  <div>
+    <a routerLink="/">Home</a> | 
+    <a routerLink="/users">User List (Protected)</a> |
+    <span *ngIf="!isLoggedIn()">
+      <a routerLink="/login">Login</a>
+    </span>
+    <span *ngIf="isLoggedIn()">
+      <button (click)="logout()">Logout</button>
+    </span>
+  </div>
+  <hr>
+  
+  <router-outlet></router-outlet>
+</div>

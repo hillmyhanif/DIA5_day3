@@ -1,0 +1,30 @@
+<h2>User List (from API)</h2>
+
+<button (click)="logout()" style="background: red; color: white;">Logout</button>
+
+<div *ngIf="loading">Loading users...</div>
+<div *ngIf="error" style="color: red">{{ error }}</div>
+
+<!-- Add User Form -->
+<div style="border: 1px solid #ccc; padding: 15px; margin: 20px 0;">
+  <h3>Add New User</h3>
+  <input [(ngModel)]="newUser.name.firstname" placeholder="First Name">
+  <input [(ngModel)]="newUser.name.lastname" placeholder="Last Name">
+  <input [(ngModel)]="newUser.email" placeholder="Email">
+  <input [(ngModel)]="newUser.phone" placeholder="Phone">
+  <input [(ngModel)]="newUser.username" placeholder="Username">
+  <button (click)="addUser()">Add User</button>
+</div>
+
+<!-- Users List -->
+<ul>
+  <li *ngFor="let user of users">
+    {{ user.id }} - {{ user.name.firstname }} {{ user.name.lastname }}
+    <br>
+    📧 {{ user.email }} | 📞 {{ user.phone }} | Username: {{ user.username}}
+    <br>
+    <a [routerLink]="['/users', user.id]">View Details</a>
+    <button (click)="deleteUser(user.id!)" style="margin-left: 10px; background: red; color: white;">Delete</button>
+  </li>
+</ul>
+<p>Total users: {{ users.length }}</p>
